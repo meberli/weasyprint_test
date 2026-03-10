@@ -1,0 +1,10 @@
+{
+  "title": "WeasyPrint Three-Page Example",
+  "subtitle": "Footer with page numbers starting on page 2",
+  "author": "Console App",
+  "date": "2025-03-10",
+  "section1_title": "Introduction",
+  "section1_body": "<p>This is the first content page. The footer at the bottom of this page shows \"Page 1\" (not \"Page 2\"), because numbering starts after the cover.</p><p>WeasyPrint uses CSS Paged Media. You can control page breaks with <code>page-break-after: always</code> and style the first page with <code>@page :first</code>. A custom counter (<code>pagenum</code>) is reset on the cover and incremented only from page 2, so the cover has no number and the next pages are 1, 2, …</p><p>You can add as much text as you like here; if it overflows, it will flow to the next page and the footer will still show the correct number for each page.</p>",
+  "section2_title": "Summary",
+  "section2_body": "<p>This is the third page of the document. The footer here shows \"Page 2\".</p><p>To generate this PDF, run:</p><p><code>python render.py templates/three_pages.html data/three_pages.json -o three_pages.pdf</code></p><p>The template uses Jinja2 for variables and the JSON file provides the text for the cover and both sections. HTML in the section bodies is preserved so you can use &lt;p&gt;, &lt;code&gt;, and other inline tags.</p>"
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ title }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm;
+      margin-bottom: 2.5cm;
+      /* Custom counter: start at 1 on page 2 (page 1 = cover, no number) */
+      counter-increment: pagenum;
+      @bottom-center {
+        font-family: Georgia, serif;
+        font-size: 10pt;
+        color: #666;
+        content: "Page " counter(pagenum);
+      }
+    }
+    @page :first {
+      counter-reset: pagenum 0;
+      counter-increment: pagenum 0;
+      @bottom-center {
+        content: none;
+      }
+    }
+    body {
+      font-family: Georgia, serif;
+      font-size: 11pt;
+      line-height: 1.6;
+      color: #333;
+    }
+    .cover {
+      page-break-after: always;
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .cover h1 {
+      font-size: 2rem;
+      color: #1a1a1a;
+      margin-bottom: 0.5rem;
+    }
+    .cover .subtitle {
+      color: #666;
+      font-size: 1rem;
+    }
+    .cover .meta {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #888;
+    }
+    h2 {
+      font-size: 1.25rem;
+      color: #1a1a1a;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 0.25rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+    .page-content {
+      page-break-after: always;
+    }
+    .page-content:last-of-type {
+      page-break-after: auto;
+    }
+    p {
+      margin: 0 0 0.75rem 0;
+    }
+    code {
+      background: #f0f0f0;
+      padding: 0.1em 0.3em;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1: Cover (no footer page number) -->
+  <div class="cover">
+    <h1>{{ title }}</h1>
+    {% if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
+    <div class="meta">
+      {% if author %}Author: {{ author }}{% endif %}
+      {% if date %} &middot; {{ date }}{% endif %}
+    </div>
+  </div>
+
+  <!-- Page 2: Content (footer "Page 1") -->
+  <div class="page-content">
+    <h2>{{ section1_title }}</h2>
+    {{ section1_body | safe }}
+  </div>
+
+  <!-- Page 3: Content (footer "Page 2") -->
+  <div class="page-content">
+    <h2>{{ section2_title }}</h2>
+    {{ section2_body | safe }}
+  </div>
+</body>
+</html>

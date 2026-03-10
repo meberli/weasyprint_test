@@ -1,0 +1,11 @@
+{
+  "title": "WeasyPrint Test Report",
+  "author": "Console App",
+  "date": "2025-03-10",
+  "summary": "This PDF was generated from an HTML template and JSON data using WeasyPrint.",
+  "items": [
+    { "name": "WeasyPrint", "description": "HTML/CSS to PDF converter" },
+    { "name": "Jinja2", "description": "Template engine for Python" },
+    { "name": "JSON", "description": "Data source for template variables" }
+  ]
+}
